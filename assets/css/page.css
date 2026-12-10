@@ -338,22 +338,68 @@
 footer.closing .closing__cta { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 footer.closing .closing__cta > .section-head--split { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); text-align: center; }
 footer.closing .closing__cta .t-lead { margin-inline: auto; }
-footer.closing .closing__links { justify-items: center; text-align: center; }
-footer.closing .closing__links > .grid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(32px, 5vw, 80px); row-gap: var(--s-6); width: 100%; }
-footer.closing .closing__links > .grid > * { flex: 0 0 auto; grid-column: auto; }
-footer.closing .closing__links > .grid > .stack-4 { flex-basis: 100%; }
-footer.closing .closing__links .footer__lede { margin-inline: auto; }
-footer.closing .footer__legal { flex-direction: column; justify-content: center; align-items: center; text-align: center; width: 100%; }
+/* the footer links, as columns (after the Vercel footer): equal columns from the left edge, each headed
+   in the ink at the body size, its links muted under it; the legal row under a hairline */
+footer.closing .closing__links { justify-items: stretch; text-align: left; gap: var(--s-8); }
+footer.closing .closing__links > .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s-6); row-gap: var(--s-7); width: 100%; }
+footer.closing .closing__links > .grid > * { grid-column: auto; }
+footer.closing .footer__col h3 { font: 500 var(--t-body)/1.4 var(--font-text); letter-spacing: -0.005em; color: var(--ink); margin-bottom: var(--s-5); }
+footer.closing .footer__col ul { gap: var(--s-4); font-size: var(--t-body); }
+footer.closing .footer__col a { color: var(--muted); transition: color var(--dur) var(--ease); }
+footer.closing .footer__col a:hover { color: var(--ink); }
+footer.closing .footer__legal { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; width: 100%; margin-top: 0; padding-top: var(--s-5); border-top: 1px solid var(--line); }
 footer.closing .footer__legal .socials:empty { display: none; }
 footer.closing .footer__legal > * { margin: 0; max-width: 100%; flex-basis: auto; }
+footer.closing .footer__legal .credits { color: var(--muted); }
+footer.closing .footer__legal .credits:hover { color: var(--ink); }
 @media (max-width: 639px) {
-  footer.closing .closing__links > .grid { column-gap: 28px; }
-  footer.closing .closing__links > .grid > .footer__col { flex-basis: calc(50% - 14px); }
-  footer.closing .closing__links { gap: var(--s-5); }
-  footer.closing .closing__links > .grid { row-gap: var(--s-5); }
+  footer.closing .closing__links { gap: var(--s-7); }
+  footer.closing .closing__links > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-6); }
+  footer.closing .footer__col h3 { margin-bottom: var(--s-2); }
+  footer.closing .footer__col ul { gap: 0; }
   footer.closing .closing__cta > .section-head--split { gap: var(--s-5); }
-  footer.closing .footer__legal { gap: var(--s-2); }
+  footer.closing .footer__legal { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
 }
 
 /* bolder titles: h1/h2 at the display weight (700), card and FAQ titles a step lighter so they stay readable */
 .card > h3, .card__title, .faq :is(.faq__item > h3, summary) { font-weight: 650; }
+
+/* wider side margins: more room left and right, growing with the screen (was 48 / 80) */
+@media (min-width: 640px) { :root { --gut: clamp(56px, 8vw, 96px); } }
+@media (min-width: 1024px) { :root { --gut: clamp(96px, 9vw, 176px); --container: 1200px; } }
+
+/* the page at 80% on a tablet and a desktop (the client's choice; phones keep their size). CSS zoom
+   shrinks every length, viewport heights too, so the rules sized to one screen are restated at
+   100svh / zoom to keep each section a full screen tall. */
+@media (min-width: 640px) {
+  :root { --zoom: 0.8; zoom: var(--zoom); --svh: calc(100svh / var(--zoom));
+          --ly-screen: calc(var(--svh) - var(--ly-nav));
+          --ly-fit: calc(var(--svh) - var(--padt, 120px) - var(--padb, 72px) - var(--bar, 0px));
+          --ly-hero-h: calc(var(--svh) - var(--nav, 72px) - var(--hgap, 48px) - var(--hpadb, 64px) - var(--bar, 0px));
+          --pl-room: calc(var(--svh) - var(--padt) - var(--padb) - var(--bar)); }
+  main > :is(section, .section), footer.closing { height: calc(var(--h, 1) * var(--svh)); }
+  main > :is(.hero, .section--hero) { height: var(--svh); }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * var(--svh)); }
+}
+@media (min-width: 1280px) {
+  footer.closing { height: auto; min-height: calc(var(--h, 1) * var(--svh)); }
+}
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 900px) {
+  #benefits .panel { --p-h: calc((var(--svh) - 600px) / 2); }
+}
+
+/* hero: the words sit in the middle of the picture's height */
+.hero--split .hero__grid { align-items: center; }
+.hero--split .hero__grid > .hero__text { align-self: center; }
+/* "Your slides, hands free": the type, the line and the link centred in the screen */
+#problem > .wrap { justify-content: center; align-items: center; text-align: center; }
+#problem .mo-gt__type { text-align: center; }
+#problem .mo-gt__row, [data-moment="giant-type-pass"]#problem .mo-gt__row { display: flex; flex-direction: column; align-items: center; gap: var(--s-5); margin-top: var(--s-7); max-width: 60ch; }
+@media (max-width: 1023px) { #problem .mo-gt__row { margin-top: var(--s-7); } }
+/* about, the story: the photograph left, the words right (the h2 stays first in the markup) */
+@media (min-width: 1024px) {
+  .nx-about > .nx-about__photo--left { grid-column: 1 / span 6; grid-row: 1; }
+  .nx-about > .nx-about__photo--left ~ .nx-about__text, .nx-about > .nx-about__text:has(~ .nx-about__photo--left) { grid-column: 8 / span 5; grid-row: 1; }
+}
