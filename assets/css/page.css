@@ -262,7 +262,6 @@
 .nx-rules p { margin: 0; max-width: 52ch; color: color-mix(in oklab, var(--ink) 84%, transparent); }
 
 /* fixes after the consistency pass */
-#why { --mo-gap: 40px; }
 .nx-plan__top { margin: 0; }
 .nx-works { display: flex; gap: 10px; align-items: center; }
 .nx-works img { width: 28px; height: 28px; }
@@ -355,3 +354,6 @@ footer.closing .footer__legal > * { margin: 0; max-width: 100%; flex-basis: auto
   footer.closing .closing__cta > .section-head--split { gap: var(--s-5); }
   footer.closing .footer__legal { gap: var(--s-2); }
 }
+
+/* bolder titles: h1/h2 at the display weight (700), card and FAQ titles a step lighter so they stay readable */
+.card > h3, .card__title, .faq :is(.faq__item > h3, summary) { font-weight: 650; }
