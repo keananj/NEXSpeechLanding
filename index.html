@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEX: voice slide control for people who present</title>
+<meta name="description" content="Say “next slide” and NEX moves PowerPoint, Google Slides or Canva for you. Offline on your laptop, Rp99.000 once.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEX: voice slide control for people who present">
+<meta property="og:description" content="Change slides by voice in PowerPoint, Google Slides and Canva. Offline, one payment of Rp99.000.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/favicon-192.png">
+<meta name="theme-color" content="#f7f7fb">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : add once the domain is known -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- brand palette from start.mjs brand (NEX's own colours); the type is Inter by the client's choice (waiver) -->
+<style>
+@font-face { font-family: "Inter"; src: url("assets/fonts/InterVariable-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/InterVariable-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root {
+  --p-bg: #f7f7fb; --p-surface: #ffffff; --p-ink: #141a2b; --p-muted: #636a79;
+  --p-accent: #ff6a00; --p-accent-ink: #111111; --p-action: #ea5f00; --p-action-ink: #111111;
+  --p-inv-bg: #141a2b; --p-inv-surface: #212738; --p-inv-ink: #f7f7fb; --p-inv-muted: #989ba6;
+  --p-inv-accent: #ff6a00; --p-inv-accent-ink: #111111; --p-inv-action: #ea5f00; --p-inv-action-ink: #111111;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-text: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/giant-type-pass/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-cards, close close-word, footer footer-columns, rhythm dark-band (the client's
+     choice over the dealt surface-pairs), buttons arrow, mark: the client's own logo; ground sky; effect
+     grain-gradient in the hero frame; grounds none
+     moments: giant-type-pass in #problem (the problem in four words, the stage photograph through them),
+     line-carries-colour in #why (the page's one dark band arrives on a climbing line) -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="nex-logo" viewBox="10 150 1910 835">
+      <path fill="currentColor" d="M17 163H170L547 700V163H700V975H547L172 437V780H17Z"/>
+      <path fill="currentColor" d="M736 163H1121V310H890V494H1220V640H890V825H1121V975H736Z"/>
+      <path fill="currentColor" d="M1712 160H1910L1618 575L1520 437Z"/>
+      <path fill="currentColor" d="M1520 710L1618 575L1805 826H1610Z"/>
+      <path style="fill: var(--logo-orange, #e4804a)" d="M1250 323H1437L1618 575L1327 980H1148L1427 575Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="NEX"><svg class="nx-logo" viewBox="10 150 1910 835" aria-hidden="true"><use href="#nex-logo"/></svg></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#how">How it works <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#how">
+              <div class="panel nx-menu-panel"><img loading="lazy" decoding="async" class="nx-app-icon" src="assets/img/powerpoint.png" alt="" width="56" height="56" data-source="client" data-subject="PowerPoint icon"></div>
+              <span class="t-card">PowerPoint</span>
+              <span class="t-small muted">Jump by number, black screen, laser and pen</span>
+            </a>
+            <a class="menu-card span-4" href="#how">
+              <div class="panel nx-menu-panel"><img loading="lazy" decoding="async" class="nx-app-icon" src="assets/img/slides.png" alt="" width="56" height="56" data-source="client" data-subject="Google Slides icon"></div>
+              <span class="t-card">Google Slides</span>
+              <span class="t-small muted">Jump by number, black or white screen</span>
+            </a>
+            <a class="menu-card span-4" href="#how">
+              <div class="panel nx-menu-panel"><img loading="lazy" decoding="async" class="nx-app-icon" src="assets/img/canva.png" alt="" width="56" height="56" data-source="client" data-subject="Canva icon"></div>
+              <span class="t-card">Canva</span>
+              <span class="t-small muted">Next, back and jumps with the arrow keys</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#benefits">Benefits</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pricing">Get NEX</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO (split): the words left, NEX's own live window over the presenter's slide on the right -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Rp99.000 once, no subscription</p>
+        <h1 id="hero-h">Voice slide control for people who present</h1>
+        <p class="hero__lead">Say “next slide” and NEX turns the page in PowerPoint, Google Slides or Canva. It runs offline on your laptop and moves only on a real command.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#pricing">Get NEX</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
+      </div>
+      <div class="hero__media nx-media frame span-6 start-7" data-visual data-fx="grain-gradient" data-fx-seed="12"
+           data-fx-palette='{"bg":"#dfe3ec","surface":"#eef0f5","ink":"#141a2b","muted":"#636a79","accent":"#ff9a5c"}'
+           data-fx-params='{"speed":0.22,"grainMotion":0,"grain":0.32,"softness":0.7,"calm":0.35,"calmX":0.45,"calmY":0.45,"tint":0.55,"contrast":0.45}'>
+        <div class="nx-scene" role="img" aria-label="A presentation on slide 4 of 8, with the NEX window in front of it showing it heard “slide berikutnya” and moved the slide">
+          <div class="nx-deck">
+            <div class="nx-slide nx-slide--prev" aria-hidden="true">
+              <span class="nx-slide__kicker">03 · Method</span>
+              <span class="nx-slide__title">Three bins, two weeks</span>
+              <span class="nx-slide__bars"><i style="--w:72%"></i><i style="--w:54%"></i><i style="--w:38%"></i></span>
+            </div>
+            <div class="nx-slide nx-slide--now" aria-hidden="true">
+              <span class="nx-slide__kicker">04 · Findings</span>
+              <span class="nx-slide__title">What we found</span>
+              <span class="nx-slide__chart"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:88%"></i><i style="--h:58%"></i></span>
+            </div>
+            <span class="nx-deck__no">4 / 8</span>
+          </div>
+          <div class="nx-win nx-win--hero">
+            <div class="nx-win__bar"><span class="nx-dots"><i></i><i></i><i></i></span><svg class="nx-win__logo" viewBox="10 150 1910 835" aria-hidden="true"><use href="#nex-logo"/></svg><span class="nx-pill"><img src="assets/img/powerpoint.png" alt="" width="14" height="14">PowerPoint</span></div>
+            <div class="nx-win__body">
+              <div class="nx-status"><span class="nx-live"></span>Mendengarkan<span class="nx-status__sep">·</span><span class="nx-status__slide">slide <b>4</b> dari 8</span></div>
+              <div class="nx-wave" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:45%"></i></div>
+              <div class="nx-last"><span class="nx-last__cmd">Slide berikutnya</span><span class="nx-badge">→ 4</span></div>
+              <div class="nx-last__info">suara · “slide berikutnya”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- APP-FRAME: the product big: the live transcript beside the open session -->
+  <section class="section" id="product" aria-labelledby="product-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="product-h">Your slides and commands in one live window</h2>
+        <p class="span-6 start-7 nx-intro">NEX shows what it heard, which slide you are on and the last command it ran. Pick PowerPoint, Google Slides or Canva at the top, then start talking. <a class="link" href="#why">See every command</a></p>
+      </div>
+      <div class="ui app fill nx-app" role="img" aria-label="The NEX window: a live transcript of what was said, each line marked moved or ignored, beside the session on slide 5 of 8" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="nx-list">
+            <div class="nx-list__bar"><span class="nx-dots"><i></i><i></i><i></i></span><svg class="nx-win__logo" viewBox="10 150 1910 835" aria-hidden="true"><use href="#nex-logo"/></svg><span class="ui-spacer"></span><span class="nx-pill"><img loading="lazy" decoding="async" src="assets/img/powerpoint.png" alt="" width="14" height="14">PowerPoint</span></div>
+            <div class="nx-list__head"><span>Transkrip live</span><span class="nx-tag">Mendengarkan</span></div>
+            <ul class="nx-rows">
+              <li><span class="nx-rows__said">“Next slide.”</span><span class="nx-chip nx-chip--move">→ 2</span><span class="nx-rows__t">00:14</span></li>
+              <li><span class="nx-rows__said">“Our question was simple.”</span><span class="nx-chip">Diabaikan</span><span class="nx-rows__t">00:31</span></li>
+              <li><span class="nx-rows__said">“Lanjut.”</span><span class="nx-chip nx-chip--move">→ 3</span><span class="nx-rows__t">01:02</span></li>
+              <li><span class="nx-rows__said">“The next topic is what we found.”</span><span class="nx-chip">Diabaikan</span><span class="nx-rows__t">01:48</span></li>
+              <li><span class="nx-rows__said">“Go to slide seven.”</span><span class="nx-chip nx-chip--move">→ 7</span><span class="nx-rows__t">02:10</span></li>
+              <li><span class="nx-rows__said">“Salah slide.”</span><span class="nx-chip nx-chip--move">↩ 3</span><span class="nx-rows__t">02:13</span></li>
+              <li><span class="nx-rows__said">“Slide berikutnya.”</span><span class="nx-chip nx-chip--move">→ 4</span><span class="nx-rows__t">02:40</span></li>
+              <li><span class="nx-rows__said">“Next step is the survey.”</span><span class="nx-chip">Diabaikan</span><span class="nx-rows__t">03:05</span></li>
+              <li><span class="nx-rows__said">“Black screen.”</span><span class="nx-chip nx-chip--move">Layar hitam</span><span class="nx-rows__t">03:37</span></li>
+              <li><span class="nx-rows__said">“Mulai.”</span><span class="nx-chip nx-chip--move">Lanjut</span><span class="nx-rows__t">03:51</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-m-loop style="--m-still:.62">
+          <div class="nx-open">
+            <div class="nx-open__line">Campus Recycling Study<span class="nx-open__time">04:12</span></div>
+            <div class="nx-open__card">
+              <div class="nx-status"><span class="nx-live"></span>Mendengarkan<span class="nx-status__sep">·</span><span class="nx-status__slide">slide <span class="nx-roll"><b>4</b><b aria-hidden="true">5</b></span> dari 8</span></div>
+              <div class="nx-wave nx-wave--big" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:45%"></i><i style="--h:62%"></i><i style="--h:38%"></i><i style="--h:84%"></i><i style="--h:52%"></i><i style="--h:28%"></i><i style="--h:66%"></i><i style="--h:48%"></i><i style="--h:72%"></i></div>
+              <div class="nx-last nx-last--big"><span class="nx-last__cmd">Slide berikutnya</span><span class="nx-badge nx-badge--loop">→ 5</span></div>
+              <div class="nx-last__info">suara · “next slide” · 0,4 dtk</div>
+            </div>
+            <div class="nx-open__said"><span class="nx-open__label">Terakhir didengar</span><span class="nx-open__text">“…so the paper bin filled first. <b class="nx-type">Next slide.</b>”</span></div>
+            <div class="nx-controls"><span>Batalkan</span><span>Mundur</span><span>Jeda</span><span class="is-main">Berikutnya</span><span class="is-end">Akhiri sesi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT (giant-type-pass): the problem in four words, a stage photograph through the letters -->
+  <section class="section" id="problem" aria-labelledby="problem-h" data-moment="giant-type-pass" data-moment-opts='{"image": "../../img/photo-f84999403.jpg", "travel": 50, "focus": 52, "focusY": 58}'>
+    <div class="wrap">
+      <h2 class="mo-gt__type" id="problem-h">Your slides,<br>hands free</h2>
+      <div class="mo-gt__row">
+        <p>Every slide change sends you back to the keyboard or hunting for a clicker, and the room waits while you look down. NEX changes the slide when you say so, so you keep facing your audience.</p>
+        <a class="link" href="#how">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS: four real steps, each with its own still picture -->
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">How NEX works, in 4 steps</h2></div>
+      <div class="grid nx-steps">
+        <article class="card card--row card--open span-3 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Open your slides</h3>
+          <p>PowerPoint, Google Slides or Canva, started as a slideshow.</p>
+          <div class="panel nx-panel">
+            <div class="nx-mini nx-mini--apps">
+              <span class="nx-app-row is-on"><img loading="lazy" decoding="async" src="assets/img/powerpoint.png" alt="" width="22" height="22" data-source="client" data-subject="PowerPoint icon">PowerPoint</span>
+              <span class="nx-app-row"><img loading="lazy" decoding="async" src="assets/img/slides.png" alt="" width="22" height="22" data-source="client" data-subject="Google Slides icon">Google Slides</span>
+              <span class="nx-app-row"><img loading="lazy" decoding="async" src="assets/img/canva.png" alt="" width="22" height="22" data-source="client" data-subject="Canva icon">Canva</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-3 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Start a voice session</h3>
+          <p>Choose your app, enter the slide count and check the mic.</p>
+          <div class="panel nx-panel">
+            <div class="nx-mini">
+              <span class="nx-mini__label">Mikrofon</span>
+              <span class="nx-meter"><i></i></span>
+              <span class="nx-mini__row"><span>Bawaan sistem</span><span class="nx-ok">Bagus</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-3 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Say a slide command</h3>
+          <p>“Next”, “balik” or “slide tiga”. Starting with “NEX” is optional.</p>
+          <div class="panel nx-panel">
+            <div class="nx-bubble">“Slide tiga.”</div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-3 m-nolift">
+          <span class="step-num">4</span>
+          <h3>NEX moves the slide</h3>
+          <p>Keep talking. Ordinary sentences never move a slide by accident.</p>
+          <div class="panel nx-panel">
+            <div class="nx-mini">
+              <span class="nx-mini__label">Slide</span>
+              <span class="nx-mini__big">3 <small>dari 8</small></span>
+              <span class="nx-badge">→ 3</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES 2x2 (two screens): one loop, the voice fragment; the other panels hold still -->
+  <section class="section g2" id="benefits" aria-labelledby="benefits-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="benefits-h">Voice control in a live talk</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Turns slides by voice</h3>
+            <p>Say “next” or “back” from anywhere in the room. Your clicker and arrow keys keep working too.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:32px;--ay-sm:24px">
+                <div class="ui ui-panel ui-voice" data-ui="voice" data-ui-opts='{"lines":["Next slide.","Lanjut.","Slide tiga."]}'>
+                  <div class="ui-voice__top">
+                    <span class="ui-chip ui-chip--ink">Mendengarkan</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-voice__time" data-voice-time>04:12</span>
+                  </div>
+                  <div class="ui-voice__orb" data-voice-orb></div>
+                  <div class="ui-voice__who"><span class="ui-voice__name">NEX</span><span class="ui-voice__with">slide 5 dari 8</span></div>
+                  <div class="ui-voice__cap" data-voice-cap>Next slide.</div>
+                  <div class="ui-voice__bar">
+                    <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+                    <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i><i style="--h:7"></i><i style="--h:4"></i></span>
+                    <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.5"/></svg></span>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Ignores sentences that are not slide commands</h3>
+            <p>“The next topic is…” stays a sentence. A slide moves only when the whole phrase is a command.</p>
+            <div class="panel nx-panel nx-panel--top">
+              <ul class="nx-rows nx-rows--card">
+                <li><span class="nx-rows__said">“The next topic is what we found.”</span><span class="nx-chip">Diabaikan</span></li>
+                <li><span class="nx-rows__said">“Next step is the survey.”</span><span class="nx-chip">Diabaikan</span></li>
+                <li class="is-on"><span class="nx-rows__said">“Next slide.”</span><span class="nx-chip nx-chip--move">→ 5</span></li>
+                <li><span class="nx-rows__said">“Kembali ke topik.”</span><span class="nx-chip">Diabaikan</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Voice recognition without internet</h3>
+          <p>A small speech model works on your laptop. Your audio is never saved, only the text of what NEX heard.</p>
+          <div class="panel nx-panel">
+            <div class="nx-mini nx-mini--wide">
+              <span class="nx-mini__row"><span class="nx-mini__label">Pengenalan suara</span><span class="nx-ok">Offline</span></span>
+              <span class="nx-mini__row"><span class="nx-mini__label">Audio</span><span class="nx-mini__val">Tidak disimpan</span></span>
+              <span class="nx-mini__row"><span class="nx-mini__label">Transkrip</span><span class="nx-mini__val">Teks saja, di laptop ini</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Undo for a wrong slide</h3>
+          <p>Say “undo” or “salah slide” and NEX goes straight back to the slide you were on.</p>
+          <div class="panel nx-panel">
+            <ul class="nx-rows nx-rows--card">
+              <li><span class="nx-rows__said">“Go to slide seven.”</span><span class="nx-chip nx-chip--move">→ 7</span></li>
+              <li class="is-on"><span class="nx-rows__said">“Salah slide.”</span><span class="nx-chip nx-chip--move">↩ 3</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT IS FOR: three people who present (stand-in photographs) -->
+  <section class="section" id="for" style="--hm: 2" aria-labelledby="for-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="for-h">Who NEX is for. <span class="muted">Anyone who presents and would rather face the room.</span></h2></div>
+      <div class="grid fill nx-people">
+        <article class="card card--open span-4 m-nolift">
+          <div class="frame frame--photo nx-photo"><img class="frame__img" src="assets/img/photo-f90781769-960.jpg" srcset="assets/img/photo-f90781769-500.jpg 500w, assets/img/photo-f90781769-960.jpg 960w" sizes="(max-width: 639px) 100vw, 600px" width="960" height="722" alt="A speaker points at a projected slide in a tiered lecture hall full of students" loading="lazy" decoding="async" data-source="stand-in" data-subject="a lecture in a hall" style="object-position:62% 40%"></div>
+          <h3>Students presenting in class</h3>
+          <p>Class presentations and thesis defences, with nobody needed at the laptop.</p>
+        </article>
+        <article class="card card--open span-4 m-nolift">
+          <div class="frame frame--photo nx-photo"><img class="frame__img" src="assets/img/photo-f141881699-960.jpg" srcset="assets/img/photo-f141881699-500.jpg 500w, assets/img/photo-f141881699-960.jpg 960w, assets/img/photo-f141881699.jpg 1280w" sizes="(max-width: 639px) 100vw, 600px" width="1280" height="719" alt="A presenter at a lectern beside a projected slide, facing a full conference room" loading="lazy" decoding="async" data-source="stand-in" data-subject="a talk in a conference room" style="object-position:45% 50%"></div>
+          <h3>Lecturers and professionals with slides</h3>
+          <p>Lectures, pitches and team reviews, with your hands free for the whiteboard or the demo.</p>
+        </article>
+        <article class="card card--open span-4 m-nolift">
+          <div class="frame frame--photo nx-photo"><img class="frame__img" src="assets/img/photo-f109911648-960.jpg" srcset="assets/img/photo-f109911648-500.jpg 500w, assets/img/photo-f109911648-960.jpg 960w, assets/img/photo-f109911648.jpg 1280w" sizes="(max-width: 639px) 100vw, 600px" width="1280" height="962" alt="A speaker on a large lit stage between two screens" loading="lazy" decoding="async" data-source="stand-in" data-subject="a keynote stage" style="object-position:40% 45%"></div>
+          <h3>Speakers presenting on stage</h3>
+          <p>Talks and workshops on a stage, where the laptop sits far from where you stand.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DARK BAND (line-carries-colour): what you can say, in two languages -->
+  <section class="section ground-inverse" id="why" style="--hm: 2" aria-labelledby="why-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid nx-why">
+        <div class="span-5 nx-why__text">
+          <h2 id="why-h">Voice commands NEX understands</h2>
+          <p class="t-lead">NEX understands English and Indonesian. It acts on short commands and lets every other sentence pass.</p>
+          <ul class="nx-facts">
+            <li><b>Follows your clicker.</b> Press an arrow key and NEX keeps count.</li>
+            <li><b>Ignored on purpose:</b> “next step”, “kembali ke topik”, “the next topic is…”.</li>
+          </ul>
+        </div>
+        <dl class="span-6 start-7 nx-board" aria-label="Voice commands NEX understands">
+          <div class="nx-group"><dt>Next</dt><dd>“next” <i aria-hidden="true">·</i> “lanjut” <i aria-hidden="true">·</i> “slide berikutnya”</dd></div>
+          <div class="nx-group"><dt>Back</dt><dd>“back” <i aria-hidden="true">·</i> “balik” <i aria-hidden="true">·</i> “slide sebelumnya”</dd></div>
+          <div class="nx-group"><dt>Jump</dt><dd>“slide three” <i aria-hidden="true">·</i> “go to slide seven” <i aria-hidden="true">·</i> “slide ke-5” <i aria-hidden="true">·</i> “last slide”</dd></div>
+          <div class="nx-group"><dt>Undo</dt><dd>“undo” <i aria-hidden="true">·</i> “batal” <i aria-hidden="true">·</i> “salah slide”</dd></div>
+          <div class="nx-group"><dt>Pause</dt><dd>“stop” <i aria-hidden="true">·</i> “berhenti” <i aria-hidden="true">·</i> “mulai”</dd></div>
+          <div class="nx-group"><dt>Screen</dt><dd>“black screen” <i aria-hidden="true">·</i> “layar putih” <i aria-hidden="true">·</i> “laser pointer” <i aria-hidden="true">·</i> “keluar”</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING: one product, one price, paid once -->
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid nx-pricing">
+        <div class="span-5">
+          <h2 id="pricing-h">One price for NEX, paid once</h2>
+          <p class="t-lead nx-pricing__lead">The promo price for NEX 0.3. No subscription and nothing to renew.</p>
+          <dl class="nx-req">
+            <div><dt>Mac</dt><dd>Apple Silicon (M1 or later), macOS 11 or newer</dd></div>
+            <div><dt>Windows</dt><dd>Installs for your user account</dd></div>
+            <div><dt>Works with</dt><dd class="nx-works"><img loading="lazy" decoding="async" src="assets/img/powerpoint.png" alt="PowerPoint" width="28" height="28" data-source="client" data-subject="PowerPoint icon"><img loading="lazy" decoding="async" src="assets/img/slides.png" alt="Google Slides" width="28" height="28" data-source="client" data-subject="Google Slides icon"><img loading="lazy" decoding="async" src="assets/img/canva.png" alt="Canva" width="28" height="28" data-source="client" data-subject="Canva icon"></dd></div>
+          </dl>
+        </div>
+        <div class="span-6 start-7">
+          <article class="card card--plan is-featured m-nolift nx-plan">
+            <p class="nx-plan__top"><span class="badge">Promo price</span></p>
+            <h3>NEX for Mac and Windows</h3>
+            <p class="price"><span class="t-stat">Rp99.000</span><s class="nx-was" aria-label="was Rp149.000">Rp149.000</s></p>
+            <p class="muted nx-plan__once">One-time purchase</p>
+            <a class="btn btn--primary nx-plan__btn" href="mailto:hello@nex.example?subject=Get%20NEX" data-buy>Get NEX</a>
+            <ul class="checks">
+              <li>Commands in English and Indonesian</li>
+              <li>PowerPoint, Google Slides and Canva</li>
+              <li>Offline recognition, audio never saved</li>
+              <li>Jump, undo, pause and black screen</li>
+              <li>Mic check before every session</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: every answer open -->
+  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid nx-faq">
+        <div class="span-5 nx-faq__head">
+          <h2 id="faq-h">Questions about NEX</h2>
+          <p class="nx-faq__lead">Short answers on setup, privacy and price.</p>
+          <div class="nx-mic" role="img" aria-label="The NEX mic check: the built-in microphone, its level and the verdict Bagus">
+            <span class="nx-mini__label">Cek mikrofon</span>
+            <span class="nx-meter"><i></i></span>
+            <span class="nx-mini__row"><span>Bawaan sistem</span><span class="nx-ok">Bagus</span></span>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Which apps does NEX work with?</h3><p class="nx-faq__apps"><span class="nx-works" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/powerpoint.png" alt="" width="24" height="24" data-source="client" data-subject="PowerPoint icon"><img loading="lazy" decoding="async" src="assets/img/slides.png" alt="" width="24" height="24" data-source="client" data-subject="Google Slides icon"><img loading="lazy" decoding="async" src="assets/img/canva.png" alt="" width="24" height="24" data-source="client" data-subject="Canva icon"></span>PowerPoint, Google Slides and Canva, while the slideshow is running.</p></div>
+          <div class="faq__item"><h3>Does voice recognition need the internet?</h3><p>No. Speech is recognised on your laptop by a small offline model.</p></div>
+          <div class="faq__item"><h3>Does NEX record my voice?</h3><p>No. Audio is never saved. NEX keeps only the text of what it heard.</p></div>
+          <div class="faq__item"><h3>Will NEX move a slide while I talk?</h3><p>No. It moves only when the whole phrase is a command, so “the next topic is…” is ignored.</p></div>
+          <div class="faq__item"><h3>Does my clicker still work with my slides?</h3><p>Yes. NEX follows your arrow keys and clicker, so it always knows your slide.</p></div>
+          <div class="faq__item"><h3>Which microphone works best for voice control?</h3><p>A headset or clip-on mic. The mic check shows your level before you start.</p></div>
+                  </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" style="--hm: 1" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Your presentation. Your flow. Your control.</h2><p class="t-lead">Rp99.000 once, for Mac and Windows.</p></div>
+        <a class="btn btn--primary" href="#pricing">Get NEX</a>
+      </div>
+      <p class="close__word" aria-hidden="true">NEX</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede">Voice control for presentation slides.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>How it works</h3><ul><li><a href="#how">The four steps</a></li><li><a href="#why">Commands</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Benefits</h3><ul><li><a href="#benefits">What it does</a></li><li><a href="#for">Who it is for</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pricing</h3><ul><li><a href="#pricing">Price</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="about.html">Why we made NEX</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 NEX. Product names and logos are trademarks of their owners.</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="#pricing">Get NEX</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/js/nex.js"></script>
+</body>
+</html>
