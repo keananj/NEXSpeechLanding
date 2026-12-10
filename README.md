@@ -24,7 +24,7 @@ Run locally: `python3 -m http.server 4173`, then open http://localhost:4173.
   a stage, and a dark stage shot for the "Your slides, hands free" section.
 - **Removed from the FAQ:** the two unanswered questions (what happens after purchase; how many devices one licence
   covers). Add them back once you have the answers.
-- **Contact:** no contact address is on the page yet. Add one to the footer when you have it.
+- **Contact:** the footer's "WhatsApp" link opens a chat with the NEX number (in index.html, about.html and credits.html).
 - **Domain:** add `<link rel="canonical">` and a full `og:image` URL once the domain is known.
 
 ## Where the claims come from

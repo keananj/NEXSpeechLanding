@@ -263,7 +263,6 @@
 
 /* fixes after the consistency pass */
 #why { --mo-gap: 40px; }
-.close__word { line-height: 1; padding-top: .02em; }
 .nx-plan__top { margin: 0; }
 .nx-works { display: flex; gap: 10px; align-items: center; }
 .nx-works img { width: 28px; height: 28px; }
@@ -288,8 +287,6 @@
   .nx-steps .panel { --p-h: 200px; }
   .nx-mini--wide .nx-mini__row:nth-child(3) { display: none; }
   .nx-mini--wide .nx-mini__row:nth-child(2) { border-bottom: 0; padding-bottom: 0; }
-  .closing__links .footer__col { display: none; }
-  .close__word { font-size: 30vw; }
 }
 
 /* the second benefits screen: its minis sit on the panel's foot, so the screen's content runs to its foot */
@@ -317,7 +314,6 @@
   #benefits > .wrap > * { flex: 0 0 auto; }
   #benefits .panel { --p-h: calc((100svh - 600px) / 2); }
 }
-@media (min-width: 640px) and (max-width: 1023px) { .close__word { font-size: 34vw; } }
 /* a phone: the two-screen sections spread their content down both screens */
 @media (max-width: 639px) {
   #why .nx-why, #pricing .nx-pricing, #faq .nx-faq { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
@@ -332,3 +328,30 @@
 .nx-about__photo { position: relative; overflow: hidden; min-height: 0; }
 .frame.nx-about__photo > img.frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) { .nx-about__photo { aspect-ratio: 4 / 3; order: 2; } }
+
+/* a desktop keeps the footer one screen when it fits, and grows rather than overlap */
+@media (min-width: 1280px) {
+  footer.closing { display: flex; flex-direction: column; height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); }
+  footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+
+/* the footer, centred: the closing call in the middle of its space, the links and legal row under it */
+footer.closing .closing__cta { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+footer.closing .closing__cta > .section-head--split { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); text-align: center; }
+footer.closing .closing__cta .t-lead { margin-inline: auto; }
+footer.closing .closing__links { justify-items: center; text-align: center; }
+footer.closing .closing__links > .grid { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(32px, 5vw, 80px); row-gap: var(--s-6); width: 100%; }
+footer.closing .closing__links > .grid > * { flex: 0 0 auto; grid-column: auto; }
+footer.closing .closing__links > .grid > .stack-4 { flex-basis: 100%; }
+footer.closing .closing__links .footer__lede { margin-inline: auto; }
+footer.closing .footer__legal { flex-direction: column; justify-content: center; align-items: center; text-align: center; width: 100%; }
+footer.closing .footer__legal .socials:empty { display: none; }
+footer.closing .footer__legal > * { margin: 0; max-width: 100%; flex-basis: auto; }
+@media (max-width: 639px) {
+  footer.closing .closing__links > .grid { column-gap: 28px; }
+  footer.closing .closing__links > .grid > .footer__col { flex-basis: calc(50% - 14px); }
+  footer.closing .closing__links { gap: var(--s-5); }
+  footer.closing .closing__links > .grid { row-gap: var(--s-5); }
+  footer.closing .closing__cta > .section-head--split { gap: var(--s-5); }
+  footer.closing .footer__legal { gap: var(--s-2); }
+}
