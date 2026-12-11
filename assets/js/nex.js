@@ -5,3 +5,26 @@ export const NEX_CONFIG = { checkoutUrl: '' };
 if (NEX_CONFIG.checkoutUrl) {
   document.querySelectorAll('[data-buy]').forEach(a => { a.href = NEX_CONFIG.checkoutUrl; });
 }
+
+/* hero film: plays muted on a loop, pauses off screen, waits for a press when the visitor asks for
+   less motion; the round button pauses and plays it */
+const film = document.querySelector('.nx-video__v');
+const filmBtn = document.querySelector('.nx-video__toggle');
+if (film && filmBtn) {
+  let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = () => {
+    const paused = film.paused;
+    filmBtn.dataset.state = paused ? 'paused' : 'playing';
+    filmBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+  };
+  const play = () => { const p = film.play(); if (p) p.catch(() => {}); };
+  if (userPaused) { film.removeAttribute('autoplay'); film.pause(); }
+  film.addEventListener('play', show); film.addEventListener('pause', show);
+  filmBtn.addEventListener('click', () => {
+    if (film.paused) { userPaused = false; play(); } else { userPaused = true; film.pause(); }
+  });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!userPaused) play(); } else film.pause();
+  }, { threshold: 0.15 }).observe(film);
+  show();
+}

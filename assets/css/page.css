@@ -413,8 +413,11 @@ footer.closing .footer__legal .credits:hover { color: var(--ink); }
 /* with the boxes fitted, the four benefits share one screen on a tablet and a desktop */
 @media (min-width: 640px) {
   #benefits { --h: 1; }
-  #benefits > .wrap { display: flex; flex-direction: column; justify-content: center; row-gap: var(--gutter); }
+  #benefits > .wrap { display: flex; flex-direction: column; justify-content: flex-start; row-gap: var(--gutter); }
   #benefits > .wrap > *, #benefits .wrap > .group > .grid { flex: 0 0 auto; }
+  /* the boxes fill most of the screen, so the section keeps extra room under them: the gap to "Who NEX
+     is for" then matches the space the other sections leave before the next one */
+  #benefits { height: auto; min-height: calc(var(--h, 1) * var(--svh, 100svh)); padding-bottom: calc(var(--padb) + var(--bar) + 200px); }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   #benefits .group .panel { --p-h: 270px; }
@@ -425,3 +428,29 @@ footer.closing .footer__legal .credits:hover { color: var(--ink); }
   #benefits .group .card:first-child > .panel { --p-h: 344px; }
   #benefits .wrap > .grid .panel { --p-h: 160px; }
 }
+
+/* hero: the product film, whole (4:3, never cropped) in a quiet frame, with one small pause control */
+.hero--split .hero__media.nx-video { height: auto; min-height: 0; aspect-ratio: 4 / 3; align-self: center;
+  background: #eef0f4; border-radius: var(--r-lg); isolation: isolate;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 1px 2px rgba(20, 26, 43, .04), 0 28px 56px -28px rgba(20, 26, 43, .22); }
+.nx-video > .nx-video__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.nx-video__toggle { position: absolute; z-index: 1; right: var(--s-4); bottom: var(--s-4); width: 36px; height: 36px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: color-mix(in oklab, #fff 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent), 0 2px 8px rgba(20, 26, 43, .10);
+  opacity: .72; transition: opacity var(--dur, .2s) var(--ease, ease), transform var(--dur, .2s) var(--ease, ease); }
+.nx-video:hover .nx-video__toggle, .nx-video__toggle:focus-visible { opacity: 1; }
+.nx-video__toggle:active { transform: scale(.94); }
+.nx-video__ico { width: 14px; height: 14px; fill: currentColor; }
+.nx-video__toggle[data-state="playing"] .nx-video__ico--play,
+.nx-video__toggle[data-state="paused"] .nx-video__ico--pause { display: none; }
+@media (max-width: 1023px) {
+  .hero--split .hero__media.nx-video { flex: none; height: auto; min-height: 0; width: 100%; }
+}
+/* the film is 4:3: words on five columns, one empty column between, the film on the last six */
+@media (min-width: 1024px) {
+  .hero--split .hero__grid > .nx-hero__text { grid-column: 1 / span 5; }
+  .hero--split .hero__grid > .nx-hero__film { grid-column: 7 / span 6; }
+}
+/* the headline's question in the brand orange (the button's shade, 3.2:1 on the page: large text passes) */
+.nx-hero__ask { color: var(--action, #ea5f00); }

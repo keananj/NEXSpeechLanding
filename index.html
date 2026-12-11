@@ -43,7 +43,7 @@
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/voice/fragment.css">
-<link rel="stylesheet" href="assets/css/page.css?v=20261210">
+<link rel="stylesheet" href="assets/css/page.css?v=20261211b">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -55,7 +55,7 @@
 <!-- type: software
      deal: hero split, nav nav-cards, close close-word, footer footer-columns, rhythm dark-band (the client's
      choice over the dealt surface-pairs), buttons arrow, mark: the client's own logo; ground sky; effect
-     grain-gradient in the hero frame; grounds none
+     the product film in the hero frame; grounds none
      moment: giant-type-pass in #problem (the problem in four words, the stage photograph through them);
      #why is a plain dark band (its colour wipe was removed at the client's request) -->
 
@@ -111,41 +111,25 @@
 </header>
 
 <main id="top">
-  <!-- HERO (split): the words left, NEX's own live window over the presenter's slide on the right -->
+  <!-- HERO (split): the words left, the NEX product film on the right -->
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Voice slide control for people who present</h1>
+      <div class="hero__text span-5 nx-hero__text">
+        <h1 id="hero-h"><span class="nx-hero__ask">Nex slide?</span><br>Just Say So.</h1>
         <p class="hero__lead">Say “next slide” and NEX turns the page in PowerPoint, Google Slides or Canva. It runs offline on your laptop and moves only on a real command.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#pricing">Get NEX</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
       </div>
-      <div class="hero__media nx-media frame span-6 start-7" data-visual data-fx="grain-gradient" data-fx-seed="12"
-           data-fx-palette='{"bg":"#dfe3ec","surface":"#eef0f5","ink":"#141a2b","muted":"#636a79","accent":"#ff9a5c"}'
-           data-fx-params='{"speed":0.22,"grainMotion":0,"grain":0.32,"softness":0.7,"calm":0.35,"calmX":0.45,"calmY":0.45,"tint":0.55,"contrast":0.45}'>
-        <div class="nx-scene" role="img" aria-label="A presentation on slide 4 of 8, with the NEX window in front of it showing it heard “slide berikutnya” and moved the slide">
-          <div class="nx-deck">
-            <div class="nx-slide nx-slide--prev" aria-hidden="true">
-              <span class="nx-slide__kicker">03 · Method</span>
-              <span class="nx-slide__title">Three bins, two weeks</span>
-              <span class="nx-slide__bars"><i style="--w:72%"></i><i style="--w:54%"></i><i style="--w:38%"></i></span>
-            </div>
-            <div class="nx-slide nx-slide--now" aria-hidden="true">
-              <span class="nx-slide__kicker">04 · Findings</span>
-              <span class="nx-slide__title">What we found</span>
-              <span class="nx-slide__chart"><i style="--h:42%"></i><i style="--h:66%"></i><i style="--h:88%"></i><i style="--h:58%"></i></span>
-            </div>
-            <span class="nx-deck__no">4 / 8</span>
-          </div>
-          <div class="nx-win nx-win--hero">
-            <div class="nx-win__bar"><span class="nx-dots"><i></i><i></i><i></i></span><svg class="nx-win__logo" viewBox="0 0 1915 844" aria-hidden="true"><use href="#nex-logo"/></svg><span class="nx-pill"><img src="assets/img/powerpoint.png" alt="" width="14" height="14">PowerPoint</span></div>
-            <div class="nx-win__body">
-              <div class="nx-status"><span class="nx-live"></span>Mendengarkan<span class="nx-status__sep">·</span><span class="nx-status__slide">slide <b>4</b> dari 8</span></div>
-              <div class="nx-wave" aria-hidden="true"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:45%"></i></div>
-              <div class="nx-last"><span class="nx-last__cmd">Slide berikutnya</span><span class="nx-badge">→ 4</span></div>
-              <div class="nx-last__info">suara · “slide berikutnya”</div>
-            </div>
-          </div>
-        </div>
+      <!-- the client's product film (videos/NEXVideo.mp4), re-encoded silent for the web in assets/video -->
+      <div class="hero__media nx-video span-7 start-6 nx-hero__film">
+        <video class="nx-video__v" autoplay muted loop playsinline preload="auto" poster="assets/video/nex-hero-poster.jpg"
+               aria-label="A presenter moves through slides by voice while the NEX window shows each command it heard">
+          <source src="assets/video/nex-hero-720.mp4" type="video/mp4" media="(max-width: 767px)">
+          <source src="assets/video/nex-hero.mp4" type="video/mp4">
+        </video>
+        <button class="nx-video__toggle" type="button" aria-label="Pause video" data-state="playing">
+          <svg class="nx-video__ico nx-video__ico--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+          <svg class="nx-video__ico nx-video__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4Z"/></svg>
+        </button>
       </div>
     </div></div>
   </section>
@@ -466,6 +450,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/js/nex.js"></script>
+<script type="module" src="assets/js/nex.js?v=20261211b"></script>
 </body>
 </html>
