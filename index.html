@@ -43,7 +43,7 @@
 </style>
 <link rel="stylesheet" href="assets/ui/base.css">
 <link rel="stylesheet" href="assets/ui/voice/fragment.css">
-<link rel="stylesheet" href="assets/css/page.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/page.css?v=20261211c">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -119,17 +119,23 @@
         <p class="hero__lead">Say “next slide” and NEX turns the page in PowerPoint, Google Slides or Canva. It runs offline on your laptop and moves only on a real command.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#pricing">Get NEX</a><a class="btn btn--secondary" href="#how">See how it works</a></div>
       </div>
-      <!-- the client's product film (videos/NEXVideo.mp4), re-encoded silent for the web in assets/video -->
+      <!-- the client's product film (videos/NEXVideo.mp4), re-encoded for the web in assets/video; it starts muted -->
       <div class="hero__media nx-video span-7 start-6 nx-hero__film">
         <video class="nx-video__v" autoplay muted loop playsinline preload="auto" poster="assets/video/nex-hero-poster.jpg"
                aria-label="A presenter moves through slides by voice while the NEX window shows each command it heard">
           <source src="assets/video/nex-hero-720.mp4" type="video/mp4" media="(max-width: 767px)">
           <source src="assets/video/nex-hero.mp4" type="video/mp4">
         </video>
-        <button class="nx-video__toggle" type="button" aria-label="Pause video" data-state="playing">
-          <svg class="nx-video__ico nx-video__ico--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
-          <svg class="nx-video__ico nx-video__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4Z"/></svg>
-        </button>
+        <div class="nx-video__controls">
+          <button class="nx-video__toggle nx-video__sound" type="button" aria-label="Unmute video" data-state="muted">
+            <svg class="nx-video__ico nx-video__ico--muted" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2l3-2.6a.5.5 0 0 1 .8.4v8.4a.5.5 0 0 1-.8.4L4.5 10h-2a.5.5 0 0 1-.5-.5v-3A.5.5 0 0 1 2.5 6Z"/><path d="m10.6 6.1 3.3 3.8m0-3.8-3.3 3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg class="nx-video__ico nx-video__ico--sound" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6h2l3-2.6a.5.5 0 0 1 .8.4v8.4a.5.5 0 0 1-.8.4L4.5 10h-2a.5.5 0 0 1-.5-.5v-3A.5.5 0 0 1 2.5 6Z"/><path d="M10.6 5.8a3 3 0 0 1 0 4.4M12.4 4a5.5 5.5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="nx-video__toggle" type="button" aria-label="Pause video" data-state="playing">
+            <svg class="nx-video__ico nx-video__ico--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
+            <svg class="nx-video__ico nx-video__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.8.8 0 0 0 1.2.7l7.4-4.6a.8.8 0 0 0 0-1.4L6.2 2.7A.8.8 0 0 0 5 3.4Z"/></svg>
+          </button>
+        </div>
       </div>
     </div></div>
   </section>
@@ -450,6 +456,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/js/nex.js?v=20261211b"></script>
+<script type="module" src="assets/js/nex.js?v=20261211d"></script>
 </body>
 </html>

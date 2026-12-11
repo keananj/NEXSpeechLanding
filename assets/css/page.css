@@ -454,3 +454,10 @@ footer.closing .footer__legal .credits:hover { color: var(--ink); }
 }
 /* the headline's question in the brand orange (the button's shade, 3.2:1 on the page: large text passes) */
 .nx-hero__ask { color: var(--action, #ea5f00); }
+
+/* the film's two controls, sound then play/pause, side by side in the corner (muted at first) */
+.nx-video__controls { position: absolute; z-index: 1; right: var(--s-4); bottom: var(--s-4); display: flex; gap: var(--s-2); }
+.nx-video__controls > .nx-video__toggle { position: static; }
+.nx-video__sound[data-state="muted"] .nx-video__ico--sound,
+.nx-video__sound[data-state="sound"] .nx-video__ico--muted { display: none; }
+.nx-video__sound .nx-video__ico { width: 16px; height: 16px; }

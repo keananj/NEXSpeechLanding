@@ -9,7 +9,8 @@ if (NEX_CONFIG.checkoutUrl) {
 /* hero film: plays muted on a loop, pauses off screen, waits for a press when the visitor asks for
    less motion; the round button pauses and plays it */
 const film = document.querySelector('.nx-video__v');
-const filmBtn = document.querySelector('.nx-video__toggle');
+const filmBtn = document.querySelector('.nx-video__toggle:not(.nx-video__sound)');
+const soundBtn = document.querySelector('.nx-video__sound');
 if (film && filmBtn) {
   let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = () => {
@@ -19,7 +20,7 @@ if (film && filmBtn) {
   };
   const play = () => { const p = film.play(); if (p) p.catch(() => {}); };
   if (userPaused) { film.removeAttribute('autoplay'); film.pause(); }
-  film.addEventListener('play', show); film.addEventListener('pause', show);
+  film.addEventListener('play', () => { userPaused = false; show(); }); film.addEventListener('pause', show);
   filmBtn.addEventListener('click', () => {
     if (film.paused) { userPaused = false; play(); } else { userPaused = true; film.pause(); }
   });
@@ -27,4 +28,20 @@ if (film && filmBtn) {
     if (e.isIntersecting) { if (!userPaused) play(); } else film.pause();
   }, { threshold: 0.15 }).observe(film);
   show();
+}
+
+/* the sound button: the film starts muted (browsers only autoplay silent video); a press turns the
+   sound on, and plays the film if it was paused */
+if (film && soundBtn) {
+  const showSound = () => {
+    soundBtn.dataset.state = film.muted ? 'muted' : 'sound';
+    soundBtn.setAttribute('aria-label', film.muted ? 'Unmute video' : 'Mute video');
+  };
+  film.muted = true;
+  soundBtn.addEventListener('click', () => {
+    film.muted = !film.muted;
+    if (!film.muted && film.paused) { const p = film.play(); if (p) p.catch(() => {}); }
+  });
+  film.addEventListener('volumechange', showSound);
+  showSound();
 }
