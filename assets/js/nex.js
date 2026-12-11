@@ -45,3 +45,11 @@ if (film && soundBtn) {
   film.addEventListener('volumechange', showSound);
   showSound();
 }
+
+/* the logo on the home page scrolls back to the top without writing #top into the address */
+document.querySelectorAll('.nav__logo[href="#top"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}));
