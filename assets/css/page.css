@@ -403,3 +403,25 @@ footer.closing .footer__legal .credits:hover { color: var(--ink); }
   .nx-about > .nx-about__photo--left { grid-column: 1 / span 6; grid-row: 1; }
   .nx-about > .nx-about__photo--left ~ .nx-about__text, .nx-about > .nx-about__text:has(~ .nx-about__photo--left) { grid-column: 8 / span 5; grid-row: 1; }
 }
+
+/* benefits: each box fits what it shows (no stretched blue ground); the card inside sits in its middle */
+#benefits .card > .panel { flex: 0 0 auto; min-height: var(--p-h); height: var(--p-h); }
+#benefits .nx-panel > :is(.nx-mini, .nx-rows--card),
+#benefits .wrap > .grid .nx-panel > :is(.nx-mini, .nx-rows--card) { top: 50%; bottom: auto; transform: translateY(-50%); }
+#benefits .group .panel { --p-h: 350px; }
+#benefits .wrap > .grid .panel { --p-h: 190px; }
+/* with the boxes fitted, the four benefits share one screen on a tablet and a desktop */
+@media (min-width: 640px) {
+  #benefits { --h: 1; }
+  #benefits > .wrap { display: flex; flex-direction: column; justify-content: center; row-gap: var(--gutter); }
+  #benefits > .wrap > *, #benefits .wrap > .group > .grid { flex: 0 0 auto; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #benefits .group .panel { --p-h: 270px; }
+  #benefits .wrap > .grid .panel { --p-h: 180px; }
+}
+@media (max-width: 639px) {
+  #benefits .group .panel { --p-h: 250px; }
+  #benefits .group .card:first-child > .panel { --p-h: 344px; }
+  #benefits .wrap > .grid .panel { --p-h: 160px; }
+}
