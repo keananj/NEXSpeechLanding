@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-11T05:13:38.818Z",
+        "reason": "assistant judgement: .ly-live is defined in the kit's layout.css but no element on the page uses it"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "credits.html"
+        ],
+        "createdAt": "2026-12-11T05:13:38.830Z",
+        "reason": "assistant judgement: .ly-live is defined in the kit's layout.css but no element on the page uses it"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T05:13:38.841Z",
+        "reason": "assistant judgement: the kit's lit card-panel ground (cards.css/layout.css fallbacks), light page not dark; intentional design"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-11T05:13:38.851Z",
+        "reason": "assistant judgement: the kit's lit card-panel ground (cards.css/layout.css fallbacks), light page not dark; intentional design"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "credits.html"
+        ],
+        "createdAt": "2026-12-11T05:13:38.861Z",
+        "reason": "assistant judgement: the kit's lit card-panel ground (cards.css/layout.css fallbacks), light page not dark; intentional design"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T05:40:50.841Z",
+        "reason": "assistant judgement: .ly-live is defined in the kit's layout.css but no element on the page uses it"
+      }
+    ]
+  }
+}

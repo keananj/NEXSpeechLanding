@@ -1,0 +1,64 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f90781769-960.jpg",
+   "files": [
+    "photo-f90781769-500.jpg",
+    "photo-f90781769-960.jpg"
+   ],
+   "id": "f90781769",
+   "alt": "MIT ESP Splash 2018 Lecture Class",
+   "by": "BXu99",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MIT_ESP_Splash_2018_Lecture_Class.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f141881699.jpg",
+   "files": [
+    "photo-f141881699-500.jpg",
+    "photo-f141881699-960.jpg",
+    "photo-f141881699.jpg"
+   ],
+   "id": "f141881699",
+   "alt": "Benjamin Dichter conference presentation",
+   "by": "Tomacpace",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Dichter_conference_presentation.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f109911648.jpg",
+   "files": [
+    "photo-f109911648-500.jpg",
+    "photo-f109911648-960.jpg",
+    "photo-f109911648.jpg"
+   ],
+   "id": "f109911648",
+   "alt": "Keynote stage (304550659)",
+   "by": "Mack Male from Edmonton, AB, Canada",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Keynote_stage_(304550659).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f84999403.jpg",
+   "files": [
+    "photo-f84999403-500.jpg",
+    "photo-f84999403-960.jpg",
+    "photo-f84999403.jpg"
+   ],
+   "id": "f84999403",
+   "alt": "MIX08 Scott Guthrie on the keynote stage (2312327297)",
+   "by": "D.Begley",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MIX08_Scott_Guthrie_on_the_keynote_stage_(2312327297).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
