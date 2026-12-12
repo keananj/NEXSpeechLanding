@@ -486,3 +486,17 @@ footer.closing .footer__legal .credits:hover { color: var(--ink); }
   .nx-cmd__say li { padding: 8px 14px; font-size: 16px; }
   .nx-cmd__badge { height: 28px; min-width: 44px; font-size: 14px; }
 }
+
+/* a phone: the app window grows to hold the whole session, so "Terakhir didengar" is never cut off */
+@media (max-width: 639px) {
+  #product .nx-app { flex: none; height: auto; min-height: 0; aspect-ratio: auto; grid-template-rows: auto; }
+  #product .nx-app > .app__pane--open { overflow: visible; padding-bottom: 0; }
+  #product .nx-app > .app__pane--open::after { display: none; }
+  #product .nx-open { padding-bottom: 24px; }
+  .nx-open__end { white-space: nowrap; }
+}
+/* a small phone: "Who NEX is for" grows past its two screens rather than letting the last card spill out */
+@media (max-width: 639px) {
+  #for { height: auto; min-height: calc(var(--hm, var(--h, 1)) * 100svh); }
+  #for .grid.fill { flex: 1 0 auto; }
+}
