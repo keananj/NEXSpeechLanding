@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/how", "destination": "/" },
+    { "source": "/benefits", "destination": "/" },
+    { "source": "/for", "destination": "/" },
+    { "source": "/why", "destination": "/" },
+    { "source": "/pricing", "destination": "/" },
+    { "source": "/faq", "destination": "/" }
+  ]
 }

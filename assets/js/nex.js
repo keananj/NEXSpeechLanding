@@ -51,5 +51,39 @@ document.querySelectorAll('.nav__logo[href="#top"]').forEach(a => a.addEventList
   e.preventDefault();
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (location.pathname !== '/') history.pushState(null, '', '/');
+  else if (location.hash) history.replaceState(null, '', '/' + location.search);
 }));
+
+/* section addresses: /pricing, /benefits, /how ... are the home page (vercel.json rewrites them to it)
+   opened at that section. On the home page a link to one scrolls there and writes the short address;
+   Back and Forward move between them. */
+const SECTIONS = ['how', 'benefits', 'for', 'why', 'pricing', 'faq'];
+const sectionOf = path => { const id = path.replace(/^\/+|\/+$/g, ''); return SECTIONS.includes(id) ? document.getElementById(id) : null; };
+const onHome = !!document.getElementById('pricing');
+if (onHome) {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (el, smooth) => el.scrollIntoView({ behavior: smooth && !reduce() ? 'smooth' : 'auto', block: 'start' });
+  const opened = sectionOf(location.pathname);
+  if (opened) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const land = () => go(opened, false);
+    land();
+    addEventListener('load', land, { once: true });
+    document.fonts?.ready.then(land);
+  }
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.target || a.origin !== location.origin) return;
+    const el = sectionOf(a.pathname);
+    if (!el) return;
+    e.preventDefault();
+    go(el, true);
+    if (location.pathname !== a.pathname) history.pushState({ section: el.id }, '', a.pathname);
+  });
+  addEventListener('popstate', () => {
+    const el = sectionOf(location.pathname);
+    if (el) go(el, true); else if (location.pathname === '/') window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' });
+  });
+}

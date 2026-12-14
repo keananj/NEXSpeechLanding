@@ -6,6 +6,9 @@ import path from 'node:path';
 
 const root = path.resolve(process.argv[3] || '.');
 const port = Number(process.env.PORT || process.argv[2] || 4173);
+// the rewrites in vercel.json (/pricing serves the home page, and so on)
+let rewrites = [];
+try { rewrites = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).rewrites || []; } catch {}
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
@@ -18,6 +21,8 @@ http.createServer((req, res) => {
     res.writeHead(308, { Location: clean + url.search }); return res.end();
   }
   if (p.length > 1 && p.endsWith('/')) { res.writeHead(308, { Location: p.slice(0, -1) + url.search }); return res.end(); }
+  const rw = rewrites.find(r => r.source === p);
+  if (rw) p = rw.destination;
   let file = path.join(root, p === '/' ? 'index.html' : p);
   if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
   if (!path.extname(file) && fs.existsSync(file + '.html')) file += '.html';
