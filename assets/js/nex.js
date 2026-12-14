@@ -1,5 +1,5 @@
-/* NEX landing page: the checkout link. Set checkoutUrl once the store page exists; every element with
-   data-buy then points at it. Until then they keep the address written in the HTML. */
+/* NEX landing page: the checkout link. Every "Get NEX" button (data-buy) opens a WhatsApp chat with an
+   order message, written in the HTML. Set checkoutUrl to send them all somewhere else instead. */
 export const NEX_CONFIG = { checkoutUrl: '' };
 
 if (NEX_CONFIG.checkoutUrl) {
